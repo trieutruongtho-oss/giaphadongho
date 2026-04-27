@@ -1,0 +1,59 @@
+@using giaphadongho.Models
+
+
+@if (Node != null)
+{
+    <div class="tree-node">
+        <div class="node-content">
+            <span class="node-name">👤 @Node.Name</span>
+            <span class="node-age">(@Node.GetAge() tuổi)</span>
+        </div>
+
+        @if (Node.Children != null && Node.Children.Any())
+        {
+            <div class="node-children">
+                @foreach (var child in Node.Children)
+                {
+                    <TreeNode Node="child"></TreeNode>
+                }
+            </div>
+        }
+    </div>
+}
+
+<style>
+    .tree-node {
+        margin-left: 20px;
+        padding-left: 15px;
+        border-left: 2px solid #007bff;
+        margin-bottom: 10px;
+    }
+
+    .node-content {
+        padding: 8px 12px;
+        background: #f0f0f0;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        display: inline-block;
+    }
+
+    .node-name {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .node-age {
+        color: #999;
+        font-size: 12px;
+        margin-left: 10px;
+    }
+
+    .node-children {
+        margin-top: 10px;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public Person? Node { get; set; }
+}

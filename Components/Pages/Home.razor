@@ -1,0 +1,200 @@
+@page "/"
+@using giaphadongho.Data
+@inject AppDbContext db
+
+<div class="dashboard-container">
+    <h1>📊 Bảng Điều Khiển Gia Phả</h1>
+
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <div class="stat-icon">👨</div>
+            <div class="stat-info">
+                <h3>@db.People.Count()</h3>
+                <p>Tổng Thành Viên</p>
+            </div>
+        </div>
+
+        <div class="stat-card children">
+            <div class="stat-icon">👶</div>
+            <div class="stat-info">
+                <h3>@db.People.Count(p => p.ParentId != null)</h3>
+                <p>Có Cha/Mẹ</p>
+            </div>
+        </div>
+
+        <div class="stat-card roots">
+            <div class="stat-icon">🌳</div>
+            <div class="stat-info">
+                <h3>@db.People.Count(p => p.ParentId == null)</h3>
+                <p>Gốc Gia Phả</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions-section">
+        <h2>⚡ Hành Động Nhanh</h2>
+        <div class="action-buttons">
+            <a href="/manage" class="btn btn-primary btn-large">
+                <span class="icon">📝</span>
+                <span>Quản Lý Thành Viên</span>
+            </a>
+            <a href="/tree" class="btn btn-success btn-large">
+                <span class="icon">🌳</span>
+                <span>Xem Cây Gia Phả</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 32px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .stat-card {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .stat-card.total {
+        border-left: 5px solid #007bff;
+    }
+
+    .stat-card.children {
+        border-left: 5px solid #28a745;
+    }
+
+    .stat-card.roots {
+        border-left: 5px solid #ffc107;
+    }
+
+    .stat-icon {
+        font-size: 48px;
+        margin-right: 20px;
+    }
+
+    .stat-info h3 {
+        margin: 0;
+        font-size: 28px;
+        color: #333;
+    }
+
+    .stat-info p {
+        margin: 5px 0 0 0;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .actions-section {
+        background: #f9f9f9;
+        padding: 30px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .actions-section h2 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 30px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .btn-large {
+        padding: 20px 40px;
+        font-size: 18px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+
+    .icon {
+        font-size: 24px;
+    }
+
+    @@media (max-width: 768px) {
+        .dashboard-container {
+            padding: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
